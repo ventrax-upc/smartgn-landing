@@ -45,8 +45,8 @@ print(next((m["code"] for m in reversed(messages) if m["purpose"] == "CHECKOUT_E
 '@ | docker exec -i smartgn-dev-delivery-1 python - $email
 ```
 
-The form then creates a verified installation request and a Billing order
-through the Gateway at `http://localhost:8000`. Use Billing's authenticated local provider
+The form then creates a verified installation request and a Payments order
+through the Gateway at `http://localhost:8000`. Use Payments's authenticated local provider
 fixture to confirm the order. The Landing Page checks the simulator
 automatically for up to five minutes. Keep the tab open while testing so the form can retain the
 private order secret in memory.
@@ -90,7 +90,7 @@ HTTP server to check its assets.
 Enable `NIUBIZ_SANDBOX_ENABLED=true` in the integrated Gateway's ignored
 `.local/integrated.env` and set `NIUBIZ_SANDBOX_MERCHANT`,
 `NIUBIZ_SANDBOX_USER` and `NIUBIZ_SANDBOX_PASSWORD` for a PEN test merchant.
-Recreate Billing to load the settings. Keep the credentials in Billing's
+Recreate Payments to load the settings. Keep the credentials in Payments's
 environment. GitHub Pages still needs only the public Gateway URL.
 
 After verifying your email and submitting the installation request, the
@@ -100,7 +100,7 @@ Niubiz Sandbox form opens in the order summary when you select
 (12/2030, CVV 111). See the full test numbers in the
 [Niubiz test card table](https://docs.deuna.com/docs/integrate-niubiz/#testing-details).
 To return to the SmartGN simulator, set `NIUBIZ_SANDBOX_ENABLED=false` and
-recreate Billing.
+recreate Payments.
 
 If authorization times out or returns an unverifiable result, the order
 shows an uncertain status and blocks a second authorization. Check the order
