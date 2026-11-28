@@ -1,4 +1,3 @@
-# Based on the Ventrax AV4 report and aligned with the current checkout.
 Feature: Landing Page purchase and account activation start
 
   Scenario: Submit installation purchase request successfully

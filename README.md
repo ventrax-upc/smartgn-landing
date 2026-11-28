@@ -46,10 +46,11 @@ print(next((m["code"] for m in reversed(messages) if m["purpose"] == "CHECKOUT_E
 ```
 
 The form then creates a verified installation request and a Payments order
-through the Gateway at `http://localhost:8000`. Use Payments's authenticated local provider
-fixture to confirm the order. The Landing Page checks the simulator
-automatically for up to five minutes. Keep the tab open while testing so the form can retain the
-private order secret in memory.
+through the Gateway at `http://localhost:8000`. When Niubiz Sandbox is enabled,
+follow the test checkout below. In local simulator mode, use the authenticated
+Payments fixture to confirm the order. The Landing Page checks the simulator
+automatically for up to five minutes. Keep the tab open so the form can retain
+the private order secret in memory.
 
 ## Publish with GitHub Pages
 
@@ -108,5 +109,5 @@ and reconcile the purchase in the sandbox before retrying with a new order.
 
 ## Acceptance scenarios
 
-See the [Gherkin acceptance scenarios](docs/acceptance/scenarios.gherkin). They
-describe the AV4 acceptance scope.
+See the [Gherkin acceptance scenarios](docs/acceptance/scenarios.gherkin) for
+the Landing Page's expected behavior.
