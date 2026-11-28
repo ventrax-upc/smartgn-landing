@@ -6,7 +6,7 @@ Feature: Landing Page purchase and account activation start
     And the User verifies their email with a six-digit code
     And the User enters valid contact and installation details and accepts both legal documents
     And the system creates a provisional installation request and a payment order
-    When Billing verifies that the payment was approved
+    When Payments verifies that the payment was approved
     Then the Landing shows a payment confirmation modal with the registered email
     And the Landing returns to the home page after 10 seconds
     And the system sends a single purchase email with payment confirmation, an activation link, instructions and the electronic receipt PDF
