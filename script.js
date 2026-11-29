@@ -131,9 +131,10 @@ document.addEventListener('DOMContentLoaded', () => {
       "checkout-error": "No se pudo completar la operación. Vuelve a intentarlo.",
       "checkout-pending": "Orden {id} por {amount}. El pago está pendiente.",
       "checkout-local": "Orden de prueba {id} por {amount}. El pago se confirma mediante el simulador local.",
-      "checkout-confirmed": "Pago confirmado. El enlace de activación se enviará al correo registrado si corresponde.",
+      "checkout-confirmed": "Pago confirmado. La boleta y las instrucciones de activación se preparan por separado.",
       "checkout-success-title": "Pago confirmado",
-      "checkout-success-email-message": "Enviaremos los pasos de activación a {email}. Volverás al inicio en 10 segundos.",
+      "checkout-success-email-message": "Cuando la boleta esté lista, enviaremos el correo de contratación a {email}. Volverás al inicio en 10 segundos.",
+      "checkout-success-local-email-message": "El simulador prepara las instrucciones de activación para {email}. Volverás al inicio en 10 segundos.",
       "checkout-success-home": "Volver al inicio",
       "checkout-declined": "El pago fue rechazado.",
       "input-fname": "Andrea",
@@ -248,9 +249,10 @@ document.addEventListener('DOMContentLoaded', () => {
       "checkout-error": "The operation could not be completed. Please try again.",
       "checkout-pending": "Order {id} for {amount}. Payment is pending.",
       "checkout-local": "Test order {id} for {amount}. Payment is confirmed through the local simulator.",
-      "checkout-confirmed": "Payment confirmed. An activation link will be sent to the registered email if applicable.",
+      "checkout-confirmed": "Payment confirmed. The receipt and activation instructions are prepared separately.",
       "checkout-success-title": "Payment confirmed",
-      "checkout-success-email-message": "We’ll send activation instructions to {email}. You’ll return to the home page in 10 seconds.",
+      "checkout-success-email-message": "Once the receipt is ready, we’ll send the purchase email to {email}. You’ll return to the home page in 10 seconds.",
+      "checkout-success-local-email-message": "The simulator prepares activation instructions for {email}. You’ll return to the home page in 10 seconds.",
       "checkout-success-home": "Back to home",
       "checkout-declined": "Payment was declined.",
       "input-fname": "Andrea",
@@ -622,8 +624,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (order.status === 'CONFIRMED') {
         statusKey = 'checkout-confirmed';
         if (!successTimer) {
+          const emailMessageKey = session?.provider === 'LOCAL_TEST_DOUBLE'
+            ? 'checkout-success-local-email-message' : 'checkout-success-email-message';
           document.getElementById('checkout-success-email').textContent =
-            translations[currentLang]['checkout-success-email-message'].replace('{email}', emailInput.value.trim());
+            translations[currentLang][emailMessageKey].replace('{email}', emailInput.value.trim());
           successDialog.showModal();
           successTimer = setTimeout(goHome, 10000);
         }
