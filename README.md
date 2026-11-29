@@ -10,7 +10,7 @@ A responsive landing page for SmartGN, a natural gas monitoring service by Ventr
 
 ## Run locally
 
-The [integrated startup guide](https://github.com/ventrax-upc/smartgn-api-gateway/blob/develop/README.md#start-all-13-repositories-locally) covers all 13 repositories.
+The [integrated startup guide](https://github.com/ventrax-upc/smartgn-api-gateway/blob/main/README.md#start-all-13-repositories-locally) covers all 13 repositories.
 
 Start the integrated SmartGN stack from `smartgn-api-gateway`. Serve this
 repository with `py -m http.server 5500 --bind 127.0.0.1` and open
@@ -54,7 +54,7 @@ the private order secret in memory.
 
 ## Publish with GitHub Pages
 
-Start the backend using the [Gateway AWS guide](https://github.com/ventrax-upc/smartgn-api-gateway/blob/develop/README.md#deploy-the-backend-and-spa-on-aws).
+Start the backend using the [Gateway AWS guide](https://github.com/ventrax-upc/smartgn-api-gateway/blob/main/README.md#deploy-the-backend-and-spa-on-aws).
 GitHub Pages serves the static Landing. The browser sends checkout requests
 to the public HTTPS Gateway.
 
