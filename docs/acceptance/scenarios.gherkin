@@ -3,7 +3,8 @@ Feature: Landing Page purchase and account activation start
   Scenario: Submit installation purchase request successfully
     Given the User is on the Landing Page
     And the User verifies their email with a six-digit code
-    And the User enters valid contact and installation details and accepts both legal documents
+    And the User enters valid contact and installation details
+    And the User accepts both legal documents
     And the system creates a provisional installation request and a payment order
     When Payments verifies that the payment was approved
     Then the Landing shows a payment confirmation modal with the registered email
@@ -21,3 +22,16 @@ Feature: Landing Page purchase and account activation start
     When the User attempts to activate or access the account
     Then the system denies access
     And the account remains unavailable until payment confirmation
+
+  Scenario: Preserve informational access when the Gateway is unavailable
+    Given the User accesses the Landing Page
+    And the API Gateway is unavailable
+    When the User attempts to start the purchase process
+    Then the Landing displays a connectivity warning
+    And disables purchase actions
+    And preserves access to informational content
+
+  Scenario: Restore purchase availability after reconnection
+    Given the Landing has disabled purchase actions
+    When the API Gateway becomes available again
+    Then the Landing restores the purchase functionality
