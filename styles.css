@@ -8,6 +8,7 @@
   --text-muted: #cbd5e1;
   --divider-color: #1e293b;
   --control-radius: 999px;
+  --card-radius: 16px;
 }
 
 * {
@@ -728,7 +729,7 @@ body > main {
   margin-top: 1rem;
   padding: 0.85rem 1rem;
   border: 1px solid rgb(35 123 47 / 45%);
-  border-radius: 6px;
+  border-radius: var(--card-radius);
   background: rgb(35 123 47 / 20%);
   color: var(--text-muted);
   text-align: left;
@@ -875,7 +876,7 @@ body > main {
   margin: 0 auto 2rem;
   background: #111827;
   border: 1px solid var(--divider-color);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
   overflow: hidden;
 }
 
@@ -951,7 +952,7 @@ body > main {
     gap: 0.2rem;
     padding: 0.5rem;
     border: 1px solid var(--divider-color);
-    border-radius: 10px;
+    border-radius: var(--card-radius);
     background: var(--bg-card);
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
   }
