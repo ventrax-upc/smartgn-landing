@@ -7,6 +7,7 @@
   --text-light: #f8fafc;
   --text-muted: #cbd5e1;
   --divider-color: #1e293b;
+  --control-radius: 999px;
 }
 
 * {
@@ -152,7 +153,7 @@ body > main {
   justify-content: center;
   min-height: 40px;
   padding: 0.55rem 0.95rem;
-  border-radius: 32px;
+  border-radius: var(--control-radius);
   background-color: var(--primary-color);
   color: #ffffff;
   text-decoration: none;
@@ -175,7 +176,7 @@ body > main {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--divider-color);
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   background: var(--bg-card);
   color: var(--text-light);
   font-size: 1.1rem;
@@ -255,7 +256,7 @@ body > main {
   padding: 0.95rem 2.4rem;
   font-size: 1.1rem;
   font-weight: 700;
-  border-radius: 6px;
+  border-radius: var(--control-radius);
   box-shadow: 0 6px 20px rgba(35, 123, 47, 0.35);
   transition: background-color 0.25s ease, transform 0.2s ease;
   border: none;
@@ -266,10 +267,6 @@ body > main {
   background-color: var(--primary-hover);
   transform: translateY(-2px);
 }
-
-#btn-redirect { border-radius: 12px; }
-
-#btn-submit-order { border-radius: 12px; }
 
 .alt-typography {
   font-family: 'Playfair Display', Georgia, serif;
@@ -1006,8 +1003,13 @@ body > main {
 }
 
 #checkout-success-dialog {
+  position: fixed;
+  inset: 0;
   width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
   padding: 32px;
+  overflow: auto;
   border: 1px solid #263348;
   border-radius: 16px;
   background: #111827;
