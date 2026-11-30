@@ -24,12 +24,16 @@ jobs:
           node-version: 22
       - name: Validate and build
         env:
-          SMARTGN_GATEWAY_URL: ${{ vars.SMARTGN_GATEWAY_URL }}
+          SMARTGN_GATEWAY_URL: ${{ vars.SMARTGN_GATEWAY_URL || (github.ref == 'refs/heads/main' && 'https://smartgn.brodersss.team') || '' }}
           SMARTGN_TEAM_VIDEO_URL: ${{ vars.SMARTGN_TEAM_VIDEO_URL }}
         run: |
           node --check script.js
           node --check legal-content.js
           python3 tools/build-pages.py
+          if [ "$GITHUB_REF" = "refs/heads/main" ] && grep -q 'data-gateway-url=""' dist/index.html; then
+            echo "::error::The published landing requires a Gateway URL"
+            exit 1
+          fi
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
