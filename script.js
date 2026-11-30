@@ -494,7 +494,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const directFile = location.protocol === 'file:';
     const loopbackHosts = ['localhost', '127.0.0.1', '[::1]'];
     const loopbackPage = loopbackHosts.includes(location.hostname);
-    const configuredGateway = checkoutForm.dataset.gatewayUrl.trim();
+    const publishedLanding = location.origin === 'https://ventrax-upc.github.io'
+      && location.pathname.startsWith('/smartgn-landing/');
+    const publishedGateway = publishedLanding ? 'https://smartgn.brodersss.team' : '';
+    const configuredGateway = checkoutForm.dataset.gatewayUrl.trim() || publishedGateway;
     let gateway = '';
     let local = false;
     try {
