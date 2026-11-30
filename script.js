@@ -21,6 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
   let refreshCheckoutConnection = () => {};
   let setCarouselActive = () => {};
 
+  try {
+    currentLang = localStorage.getItem('smartgnLanguage') === 'ES' ? 'ES' : 'EN';
+  } catch {
+    currentLang = 'EN';
+  }
+
   const translations = {
     ES: {
       "checkout-send-code": "Enviar código",
